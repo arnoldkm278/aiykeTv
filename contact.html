@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — Mafuri Motors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="brand">
+        <a href="index.html">
+            <img src="assets/AIYKE TV African Gold Emblem.png" alt="AiyekeTV logo">
+            <span>AiyekeTV</span>
+        </a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#aboutUs">About Us</a></li>
+        <li><a href="index.html#owner">The Owner</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+</nav>
+
+    <main class="contact">
+        <div class="form-container">
+            <form class="form" id="contactForm">
+                <span class="eyebrow">Contact</span>
+                <h2>Get In Touch</h2>
+                <hr>
+                <p>Send us a message and we'll get back to you as soon as we can.</p>
+
+                <input class="form-input" type="text" id="fromName" placeholder="Your Name" required>
+                <input class="form-input" type="email" id="fromEmail" placeholder="Your Email" required>
+                <textarea class="form-input" id="messageBody" placeholder="Your Message" rows="5" required></textarea>
+
+                <button type="submit" class="email-btn">
+                    <i class='bx bx-envelope'></i> Send Email
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const DEALERSHIP_EMAIL = "info@mafurimotors.co.za"; // replace with the real address
+
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("fromName").value;
+            const email = document.getElementById("fromEmail").value;
+            const message = document.getElementById("messageBody").value;
+
+            const subject = `New enquiry from ${name}`;
+            const body = `${message}\n\n— ${name} (${email})`;
+
+            window.location.href =
+                `mailto:${DEALERSHIP_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+    </script>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 AiykeTV. Johannesburg, South Africa.</p>
+    </footer>
+
+</body>
+</html>

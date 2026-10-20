@@ -1,0 +1,983 @@
+body{
+    padding:0;
+    background-color: #6c757d;
+
+}
+:root{
+    --gold: #e0b34a;
+    --gold-light: #f5d98a;
+    --red: #d7263d;
+    --text: #ffffff;
+    --text-muted: #cfcfcf;
+}
+
+html{ scroll-behavior: smooth; }
+
+body{
+    margin: 0;
+    background: #000;
+    color: var(--text);
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 60px 22px 150px; /* extra left space clears the gold corner stripe */
+}
+
+.brand a{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--gold-light);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.brand img{
+    height: 46px;
+    width: auto;
+}
+
+.nav-links{
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a{
+    position: relative;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    padding: 6px 0;
+    transition: color .25s;
+}
+
+.nav-links a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--red));
+    transition: width .3s;
+}
+
+.nav-links a:hover{ color: var(--gold-light); }
+.nav-links a:hover::after{ width: 100%; }
+
+/* ---------- HERO ---------- */
+.hero{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 120px 8% 80px;
+    box-sizing: border-box;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.55) 100%),
+        url("./assets/Cinematic\ Live\ Production\ Setup.png") left center / cover no-repeat;
+}
+
+.hero-content{
+    width: 100%;
+    max-width: 560px;
+}
+
+.hero-tag{
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+}
+
+.hero h1{
+    margin: 0 0 20px;
+    font-family: var(--font-display, Georgia, serif);
+    font-size: clamp(34px, 4.4vw, 62px);
+    line-height: 1.12;
+    background: linear-gradient(135deg, #fff 0%, var(--gold-light) 55%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero h3{
+    margin: 0 0 34px;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+/* ---------- BUTTONS ---------- */
+.hero-buttons{
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn{
+    display: inline-block;
+    padding: 14px 32px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: transform .25s, box-shadow .25s, background .25s, color .25s;
+}
+
+.btn-primary{
+    color: #111;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    box-shadow: 0 6px 20px rgba(224,179,74,.3);
+}
+
+.btn-primary:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(224,179,74,.5);
+}
+
+.btn-outline{
+    color: var(--text);
+    border: 2px solid var(--red);
+}
+
+.btn-outline:hover{
+    background: var(--red);
+    transform: translateY(-3px);
+}
+
+
+/* ===== ABOUT AIYKE TV ===== */
+
+#aboutUs {
+    width: 100%;
+    padding: 100px 24px;
+    background: #101010;
+    color: #f5f5f5;
+    box-sizing: border-box;
+
+    /* No border around the section */
+    border: none;
+    outline: none;
+}
+
+#aboutUs * {
+    box-sizing: border-box;
+}
+
+.about-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 80px;
+    align-items: start;
+}
+
+/* ===== HEADING ===== */
+
+.about-heading {
+    position: relative;
+}
+
+.about-label {
+    display: inline-block;
+    margin-bottom: 22px;
+
+    color: #d6b36a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.about-heading h2 {
+    margin: 0 0 18px;
+
+    color: #ffffff;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.about-heading h2 span {
+    color: #d6b36a;
+}
+
+.about-heading .subtitle {
+    max-width: 350px;
+    margin: 0;
+
+    color: #b8b8b8;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* Subtle gold accent, not a section border */
+
+.about-accent {
+    width: 55px;
+    height: 3px;
+    margin-top: 28px;
+    background: #d6b36a;
+}
+
+/* ===== ABOUT CONTENT ===== */
+
+.about-content {
+    padding-top: 5px;
+}
+
+.about-content p {
+    margin: 0 0 22px;
+
+    color: #bdbdbd;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.95;
+}
+
+.about-content .about-intro {
+    margin-bottom: 22px;
+
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* ===== CALL TO ACTION ===== */
+
+.about-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-top: 12px;
+    padding: 14px 0;
+
+    color: #d6b36a;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.about-cta span {
+    display: inline-block;
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.about-cta:hover {
+    color: #ffffff;
+}
+
+.about-cta:hover span {
+    transform: translateX(5px);
+}
+
+/* ===== TABLETS ===== */
+
+@media (max-width: 850px) {
+    #aboutUs {
+        padding: 75px 24px;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-heading .subtitle {
+        max-width: 500px;
+    }
+
+    .about-content {
+        padding-top: 0;
+    }
+}
+
+/* ---------- Owner ---------- */
+
+.owner-section{
+    padding: 110px 40px;
+}
+
+.section-title{
+    text-align: center;
+    margin: 0 0 60px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 40px;
+}
+
+.owner-grid{
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+/* photo wrapper so the label can sit on top of the picture */
+.owner-photo{
+    position: relative;
+    flex-shrink: 0;
+}
+
+.owner-section img{
+    display: block;
+    width: 380px;
+    height: 460px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 6px;
+}
+
+/* "Meet The Owner" label on the picture */
+.owner-photo .eyebrow{
+    position: static;
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 3px;
+}
+
+.text-box{
+    flex: 1;
+}
+
+.text-box p{
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0 0 28px;
+}
+
+.text-box p b{
+    color: var(--text);
+}
+
+/* no border line, just spacing */
+.signature{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 8px;
+}
+
+.signature .name{
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--text);
+}
+
+.signature .role{
+    font-size: 13px;
+    color: var(--accent);
+}
+
+/* ---------- FOOTER ---------- */
+.footer{
+    position: relative;
+    background: #050505;
+    color: var(--text-muted);
+    padding: 70px 8% 0;
+}
+
+/* gold-to-red accent line along the top, echoing the stripes in the hero image */
+.footer::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--red));
+}
+
+.footer-top{
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 50px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-bottom: 50px;
+}
+
+.footer-logo{
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    text-decoration: none;
+    color: var(--gold-light);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.footer-logo img{
+    height: 42px;
+    width: auto;
+}
+
+.footer-brand p{
+    margin: 0;
+    max-width: 340px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.footer-col h4{
+    margin: 0 0 20px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.footer-col ul{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-col li{
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.footer-col a{
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .25s, padding-left .25s;
+}
+
+.footer-col a:hover{
+    color: var(--gold-light);
+    padding-left: 6px;
+}
+
+.footer-bottom{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 22px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.footer-bottom p{
+    margin: 0;
+    font-size: 13px;
+    color: #8a8a8a;
+}
+.socials h4{
+    margin: 0 0 20px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.socials{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+/* heading takes the full row so icons sit underneath it */
+.socials h4{
+    flex-basis: 100%;
+    margin-bottom: 6px;
+}
+
+.socials a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 22px;
+    transition: transform .25s, background .25s, color .25s, border-color .25s;
+}
+
+.socials a:hover{
+    color: #fff;
+    background: var(--red);
+    border-color: var(--red);
+    transform: translateY(-3px);
+}
+/* ---------- SHORT CLIPS ---------- */
+.clip-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.clip-card{
+    position: relative;
+    aspect-ratio: 16 / 9;          /* landscape */
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(224,179,74,.25);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+
+.clip-card:hover{
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 14px 40px rgba(224,179,74,.18);
+}
+
+.clip{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* dark fade at the bottom so the label is readable */
+.clip-card::after{
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 35%;
+    background: linear-gradient(transparent, rgba(0,0,0,.85));
+    pointer-events: none;
+}
+
+.clip-label{
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    z-index: 2;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold-light);
+    text-align: left;
+}
+
+.clip-play{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    font-size: 38px;
+    color: #111;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,.5);
+    transition: transform .25s, opacity .25s;
+}
+
+.clip-card:hover .clip-play{
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* hide the play button while the video is playing */
+.clip-card.playing .clip-play{
+    opacity: 0;
+    pointer-events: none;
+}
+/* ---------- CONTACT PAGE ---------- */
+.contact{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 24px 80px; /* top space clears the absolute navbar */
+    box-sizing: border-box;
+    background:
+        linear-gradient(rgba(0,0,0,.82), rgba(0,0,0,.92)),
+        url("assets/Cinematic_Live_Production_Setup.png") center / cover no-repeat;
+}
+
+.form-container{
+    width: 100%;
+    max-width: 520px;
+}
+
+.form{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 44px 40px;
+    background: rgba(10,10,10,.85);
+    border: 1px solid rgba(224,179,74,.25);
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6);
+    overflow: hidden;
+}
+
+/* gold-to-red accent line on top of the card */
+.form::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--red));
+}
+
+.form .eyebrow{
+    align-self: flex-start;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+}
+
+.form h2{
+    margin: 4px 0 0;
+    font-family: var(--font-display, "Zilla Slab", Georgia, serif);
+    font-size: 36px;
+    color: var(--text);
+}
+
+.form hr{
+    width: 60px;
+    height: 3px;
+    margin: 0;
+    border: none;
+    background: linear-gradient(90deg, var(--gold), var(--red));
+}
+
+.form p{
+    margin: 0 0 8px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+/* ---------- INPUTS ---------- */
+.form-input{
+    width: 100%;
+    padding: 14px 16px;
+    box-sizing: border-box;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 6px;
+    outline: none;
+    transition: border-color .25s, box-shadow .25s, background .25s;
+}
+
+.form-input::placeholder{
+    color: #8a8a8a;
+}
+
+.form-input:focus{
+    background: rgba(255,255,255,.08);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(224,179,74,.2);
+}
+
+textarea.form-input{
+    resize: vertical;
+    min-height: 130px;
+}
+/* ---------- OUR WORK: SECTION & HEADERS ---------- */
+.work{
+    padding: 110px 8%;
+    background: #080808;
+    text-align: center;
+}
+
+/* small outlined label above the title ("Our Work") */
+.section-tag{
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+}
+
+/* main heading ("See What We Can Do") */
+.work .section-title{
+    margin: 0 0 14px;
+    font-family: var(--font-display, "Zilla Slab", Georgia, serif);
+    font-weight: 600;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.15;
+    background: linear-gradient(135deg, #fff 0%, var(--gold-light) 60%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* short gold-to-red underline beneath the title */
+.work .section-title::after{
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin: 18px auto 0;
+    background: linear-gradient(90deg, var(--gold), var(--red));
+}
+
+/* sentence under the title */
+.section-sub{
+    max-width: 560px;
+    margin: 0 auto 60px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+
+
+/* ---------- BUTTON ---------- */
+.email-btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 15px 32px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #111;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(224,179,74,.3);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.email-btn i{
+    font-size: 20px;
+}
+
+.email-btn:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(224,179,74,.5);
+}
+
+/* ---------- SIMPLE FOOTER ---------- */
+.site-footer{
+    position: relative;
+    padding: 26px 8%;
+    text-align: center;
+    background: #050505;
+}
+
+.site-footer::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--red));
+}
+
+.site-footer p{
+    margin: 0;
+    font-size: 13px;
+    color: #8a8a8a;
+}
+
+/* =========================================================
+   RESPONSIVE: TABLETS (900px and below)
+   ========================================================= */
+@media (max-width: 900px){
+
+    /* NAVBAR */
+    .navbar{
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px 20px;
+    }
+    .nav-links{
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* HERO: darken the image and center the text so it doesn't cover the cameras */
+    .hero{
+        justify-content: center;
+        text-align: center;
+        padding: 170px 24px 70px;
+        background:
+            linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.8)),
+            url("./assets/Cinematic\ Live\ Production\ Setup.png") left center / cover no-repeat;
+    }
+    .hero-buttons{ justify-content: center; }
+
+    /* OWNER: stack photo above text */
+    .owner-section{ padding: 80px 24px; }
+    .owner-grid{
+        flex-direction: column;
+        gap: 36px;
+        text-align: center;
+    }
+    .owner-photo{
+        width: 100%;
+        max-width: 380px;
+    }
+    .owner-section img{
+        width: 100%;
+        height: auto;
+        aspect-ratio: 380 / 460;
+    }
+    .owner-photo .eyebrow{ margin-bottom: 14px; }
+    .signature{ align-items: center; }
+
+    /* WORK / VIDEOS */
+    .work{ padding: 80px 24px; }
+
+    /* FOOTER: 2 columns */
+    .footer-top{
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+    }
+    .footer-brand{ grid-column: 1 / -1; }
+}
+
+/* =========================================================
+   RESPONSIVE: PHONES (600px and below)
+   ========================================================= */
+@media (max-width: 600px){
+
+    /* NAVBAR */
+    .brand a{ font-size: 19px; }
+    .brand img{ height: 40px; }
+    .nav-links{ gap: 14px; }
+    .nav-links a{ font-size: 14px; }
+
+    /* HERO */
+    .hero{ padding: 190px 20px 60px; }
+    .hero h3{ font-size: 16px; }
+    .btn{
+        padding: 13px 26px;
+        font-size: 13px;
+    }
+
+    /* ABOUT */
+    #aboutUs{ padding: 60px 20px; }
+    .about-content .about-intro{ font-size: 18px; }
+
+    /* OWNER */
+    .owner-section{ padding: 60px 20px; }
+    .text-box p{ font-size: 15px; }
+
+    /* WORK / VIDEOS */
+    .work{ padding: 60px 20px; }
+    .section-sub{ margin-bottom: 40px; }
+    .clip-grid{
+        grid-template-columns: 1fr;   /* one video per row */
+        gap: 22px;
+    }
+    .clip-play{
+        width: 52px;
+        height: 52px;
+        font-size: 32px;
+    }
+    .clip-label{
+        font-size: 14px;
+        left: 14px;
+        bottom: 14px;
+    }
+
+    /* FOOTER: single centered column */
+    .footer{ padding: 50px 20px 0; }
+    .footer-top{
+        grid-template-columns: 1fr;
+        gap: 32px;
+        text-align: center;
+    }
+    .footer-brand p{ margin: 0 auto; }
+    .footer-logo{ justify-content: center; }
+    .socials{ justify-content: center; }
+    .footer-col a:hover{ padding-left: 0; }
+
+    /* CONTACT PAGE */
+    .contact{ padding: 190px 16px 60px; }
+    .form{ padding: 32px 22px; }
+    .form h2{ font-size: 30px; }
+}
+
+/* =========================================================
+   RESPONSIVE: SMALL PHONES (400px and below)
+   ========================================================= */
+@media (max-width: 400px){
+    .brand a{ font-size: 17px; }
+    .nav-links{ gap: 10px; }
+    .nav-links a{ font-size: 13px; }
+    .hero-buttons{ flex-direction: column; }
+    .btn{ text-align: center; }
+}
+
