@@ -118,16 +118,24 @@ document.addEventListener("DOMContentLoaded", () => {
         revealObserver.observe(el);
     });
 
-    /* ---------- Pause videos that scroll out of view ---------- */
-    const videoObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            const video = entry.target;
-            if (!entry.isIntersecting && !video.paused) {
+       /* ---------- Tap to play / pause videos ---------- */
+    const videos = document.querySelectorAll("video.clip");
+
+    document.querySelectorAll(".clip-card").forEach(card => {
+        const video = card.querySelector("video.clip");
+
+        card.addEventListener("click", () => {
+            if (video.paused) {
+                videos.forEach(v => v.pause()); // only one plays at a time
+                video.play().catch(err => console.log("Video failed:", err));
+            } else {
                 video.pause();
-                const card = video.closest(".clip-card");
-                if (card) card.classList.remove("playing");
             }
         });
-    }, { threshold: 0.25 });
-    document.querySelectorAll("video.clip").forEach(v => videoObserver.observe(v));
+
+        // keep the play button in step with the video
+        video.addEventListener("play", () => card.classList.add("playing"));
+        video.addEventListener("pause", () => card.classList.remove("playing"));
+    });
+
 });
