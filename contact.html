@@ -25,47 +25,72 @@
         <li><a href="contact.html">Contact Us</a></li>
     </ul>
 </nav>
+<main class="contact">
+    <div class="form-container">
+        <form class="form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+            <span class="eyebrow">Contact</span>
+            <h2>Get In Touch</h2>
+            <hr>
+            <p>Send us a message and we'll get back to you as soon as we can.</p>
+            <input type="hidden" name="access_key" value="a2e49c70-3799-4259-8357-d6451004928b">
+            <input type="hidden" name="subject" value="New message from your website">
+            <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
 
-    <main class="contact">
-        <div class="form-container">
-            <form class="form" id="contactForm">
-                <span class="eyebrow">Contact</span>
-                <h2>Get In Touch</h2>
-                <hr>
-                <p>Send us a message and we'll get back to you as soon as we can.</p>
+            <input class="form-input" type="text" id="fromName" name="name" placeholder="Your Name" required>
+            <input class="form-input" type="email" id="fromEmail" name="email" placeholder="Your Email" required>
+            <textarea class="form-input" id="messageBody" name="message" placeholder="Your Message" rows="5" required></textarea>
 
-                <input class="form-input" type="text" id="fromName" placeholder="Your Name" required>
-                <input class="form-input" type="email" id="fromEmail" placeholder="Your Email" required>
-                <textarea class="form-input" id="messageBody" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit" class="email-btn">
+                <i class='bx bx-envelope'></i> Send Email
+            </button>
+        </form>
+    </div>
+</main>
 
-                <button type="submit" class="email-btn">
-                    <i class='bx bx-envelope'></i> Send Email
-                </button>
-            </form>
+
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-brand">
+            <a href="#home" class="footer-logo">
+                <img src="./assets/AIYKE TV African Gold Emblem.png" alt="AiykeTV logo">
+                <span>AiykeTV</span>
+            </a>
+            <p>Professional live streaming and high-quality video production that brings your events to life.</p>
         </div>
-    </main>
 
-    <script>
-        const DEALERSHIP_EMAIL = "info@mafurimotors.co.za"; // replace with the real address
+        <div class="socials">
+            <h4>Socials</h4>
+            <a href="https://www.facebook.com/share/19B7EVwKqm/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
+            <a href="https://www.instagram.com/aiyketv?fqnt=MWIwY2ZwZmljbXRiNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+            <a href="https://www.tiktok.com/@aiyketv1?_r=1&amp;_t=ZS-9CDkzGHRqiH" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class='bx bxl-tiktok'></i></a>
+            <a href="https://m.youtube.com/@aiyketv" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class='bx bxl-youtube'></i></a>
+        </div>
 
-        document.getElementById("contactForm").addEventListener("submit", function (e) {
-            e.preventDefault();
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+    <ul>
+    <li><a href="index.html#home">Home</a></li>
+    <li><a href="index.html#aboutUs">About Us</a></li>
+    <li><a href="index.html#owner">The Owner</a></li>
+    <li><a href="index.html#work">Our Works</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+</ul>
+        </div>
 
-            const name = document.getElementById("fromName").value;
-            const email = document.getElementById("fromEmail").value;
-            const message = document.getElementById("messageBody").value;
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+                <li><a href="mailto:aiyketv@aiyketv.com">aiyketv@gmail.com</a></li>
+                <li><a href="tel:+27736920923">+27 73 692 0923</a></li>
+                <li>Johannesburg, South Africa</li>
+            </ul>
+        </div>
+    </div>
 
-            const subject = `New enquiry from ${name}`;
-            const body = `${message}\n\n— ${name} (${email})`;
-
-            window.location.href =
-                `mailto:${DEALERSHIP_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        });
-    </script>
-
-    <footer class="site-footer">
-        <p>&copy; 2026 AiykeTV. Johannesburg, South Africa.</p>
-    </footer>
+    <div class="footer-bottom">
+        <p>&copy; 2026 AiykeTV. All rights reserved.</p>
+    </div>
+</footer>
 
 </body>
 </html>
